@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitSmart Component Library</title>
+    <style>
+        :root {
+            --background: #ffffff;
+            --foreground: oklch(0.145 0 0);
+            --card: #ffffff;
+            --primary: #3b82f6;
+            --primary-foreground: #ffffff;
+            --secondary: #f1f5f9;
+            --muted: #ececf0;
+            --border: rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+        }
+
+        .dark {
+            --background: oklch(0.145 0 0);
+            --foreground: oklch(0.985 0 0);
+            --card: oklch(0.205 0 0);
+            --primary: #60a5fa;
+            --secondary: oklch(0.269 0 0);
+            --muted: oklch(0.269 0 0);
+            --border: oklch(0.269 0 0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.5;
+            padding: 32px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--muted-foreground);
+        }
+
+        .section {
+            margin-bottom: 48px;
+            padding: 24px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .component-item {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+        }
+
+        .component-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-right: 12px;
+            margin-bottom: 8px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-text {
+            background: transparent;
+            color: var(--primary);
+            border: none;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+        }
+
+        .balance-card h3 {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .balance-card .amount {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .balance-card p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            margin-right: 12px;
+        }
+
+        .list-content {
+            flex: 1;
+        }
+
+        .list-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .list-subtitle {
+            font-size: 14px;
+            color: var(--muted-foreground);
+        }
+
+        .list-amount {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        .bottom-nav {
+            display: flex;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 12px 8px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 4px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--foreground);
+            font-size: 16px;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .color-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .color-value {
+            font-size: 12px;
+            color: var(--muted-foreground);
+            font-family: monospace;
+        }
+
+        /* Typography */
+        .typography-example h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .typography-example h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .typography-example h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .typography-example p {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .mobile-frame {
+            width: 393px;
+            height: 852px;
+            background: var(--background);
+            border-radius: 24px;
+            border: 8px solid #1f1f1f;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mobile-frame::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: #1f1f1f;
+            border-radius: 0 0 8px 8px;
+            z-index: 10;
+        }
+
+        .screen-content {
+            padding: 44px 16px 88px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--primary-foreground);
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>SplitSmart Component Library</h1>
+            <p>Visual reference for Figma design implementation</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Color System</h2>
+            <div class="color-grid">
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #3b82f6;"></div>
+                    <div class="color-name">Primary</div>
+                    <div class="color-value">#3b82f6</div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #06b6d4;"></div>
+                    <div class="color-name">Secondary</div>
+                    <div class="color-value">#06b6d4</div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #8b5cf6;"></div>
+                    <div class="color-name">Accent</div>
+                    <div class="color-value">#8b5cf6</div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: #d4183d;"></div>
+                    <div class="color-name">Destructive</div>
+                    <div class="color-value">#d4183d</div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);"></div>
+                    <div class="color-name">Primary Gradient</div>
+                    <div class="color-value">135deg gradient</div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);"></div>
+                    <div class="color-name">Secondary Gradient</div>
+                    <div class="color-value">135deg gradient</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Typography</h2>
+            <div class="typography-example">
+                <h1>Heading 1 - 24px Medium</h1>
+                <h2>Heading 2 - 20px Medium</h2>
+                <h3>Heading 3 - 18px Medium</h3>
+                <p>Body text - 16px Normal weight</p>
+                <small style="font-size: 14px;">Small text - 14px Normal weight</small>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Buttons</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <div class="component-title">Primary Button</div>
+                    <button class="btn btn-primary">Get Started</button>
+                    <button class="btn btn-primary" style="opacity: 0.5; cursor: not-allowed;">Disabled</button>
+                </div>
+                <div class="component-item">
+                    <div class="component-title">Secondary Button</div>
+                    <button class="btn btn-secondary">Learn More</button>
+                    <button class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">Disabled</button>
+                </div>
+                <div class="component-item">
+                    <div class="component-title">Text Button</div>
+                    <button class="btn btn-text">Skip</button>
+                    <button class="btn btn-text" style="opacity: 0.5; cursor: not-allowed;">Disabled</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Cards</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <div class="component-title">Balance Card</div>
+                    <div class="balance-card">
+                        <h3>Your Balance</h3>
+                        <div class="amount">$1,234.56</div>
+                        <p>across 3 groups</p>
+                    </div>
+                </div>
+                <div class="component-item">
+                    <div class="component-title">Standard Card</div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 8px;">Card Title</h3>
+                        <p>Card content goes here with some descriptive text.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">List Items</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <div class="component-title">Transaction List Item</div>
+                    <div class="list-item">
+                        <div class="avatar">JD</div>
+                        <div class="list-content">
+                            <div class="list-title">Dinner at Italian Restaurant</div>
+                            <div class="list-subtitle">Paid by John Doe • 2 hours ago</div>
+                        </div>
+                        <div class="list-amount">$45.20</div>
+                    </div>
+                </div>
+                <div class="component-item">
+                    <div class="component-title">Room List Item</div>
+                    <div class="list-item">
+                        <div class="avatar">🏠</div>
+                        <div class="list-content">
+                            <div class="list-title">Weekend Trip</div>
+                            <div class="list-subtitle">4 participants</div>
+                        </div>
+                        <div class="list-amount">$280.50</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Forms</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <div class="component-title">Input Fields</div>
+                    <div class="form-group">
+                        <label class="form-label">Expense Title</label>
+                        <input type="text" class="form-input" placeholder="Enter expense title" value="Dinner">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Amount</label>
+                        <input type="number" class="form-input" placeholder="0.00" value="45.20">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Navigation</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <div class="component-title">Bottom Navigation</div>
+                    <div class="bottom-nav">
+                        <button class="nav-item active">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </button>
+                        <button class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Rooms</div>
+                        </button>
+                        <button class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Payments</div>
+                        </button>
+                        <button class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Rewards</div>
+                        </button>
+                        <button class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Mobile Frame Example</h2>
+            <div style="text-align: center; margin: 24px 0;">
+                <div class="mobile-frame">
+                    <div class="screen-content">
+                        <div style="text-align: center; margin-bottom: 24px;">
+                            <h2>Good morning, Alex</h2>
+                            <p style="color: var(--muted-foreground);">Ready to split some expenses?</p>
+                        </div>
+                        
+                        <div class="balance-card">
+                            <h3>Your Balance</h3>
+                            <div class="amount">$1,234.56</div>
+                            <p>across 3 groups</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+                            <button class="btn btn-primary">Add Expense</button>
+                            <button class="btn btn-secondary">Send Money</button>
+                        </div>
+
+                        <h3 style="margin-bottom: 16px;">Recent Activity</h3>
+                        <div class="list-item">
+                            <div class="avatar">JD</div>
+                            <div class="list-content">
+                                <div class="list-title">Dinner at Italian Restaurant</div>
+                                <div class="list-subtitle">Paid by John Doe • 2 hours ago</div>
+                            </div>
+                            <div class="list-amount">$45.20</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="avatar">SM</div>
+                            <div class="list-content">
+                                <div class="list-title">Uber to Airport</div>
+                                <div class="list-subtitle">Paid by Sarah Miller • 1 day ago</div>
+                            </div>
+                            <div class="list-amount">$25.50</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const button = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('dark')) {
+                button.textContent = '☀️ Toggle Theme';
+            } else {
+                button.textContent = '🌙 Toggle Theme';
+            }
+        }
+    </script>
+</body>
+</html>
